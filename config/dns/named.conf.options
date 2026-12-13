@@ -1,0 +1,15 @@
+options {
+    directory "/var/cache/bind";
+
+    // Ecoute uniquement sur le loopback et le reseau hote uniquement
+    listen-on { 127.0.0.1; 192.168.56.10; };
+    listen-on-v6 { none; };
+
+    allow-query { localhost; 192.168.56.0/24; };
+    recursion yes;
+    allow-recursion { localhost; 192.168.56.0/24; };
+
+    // srv sort sur Internet par la carte en pont
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    dnssec-validation auto;
+};

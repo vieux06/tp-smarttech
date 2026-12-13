@@ -1,0 +1,16 @@
+$TTL 3600
+@   IN  SOA srv.glsi.lan. admin.glsi.lan. (
+            2026121301  ; serial (AAAAMMJJnn)
+            3600        ; refresh
+            900         ; retry
+            604800      ; expire
+            3600 )      ; negative cache
+
+@          IN  NS     srv.glsi.lan.
+
+srv        IN  A      192.168.56.10
+pc-win     IN  A      192.168.56.1
+cli-linux  IN  A      192.168.56.50
+
+fichiers   IN  CNAME  srv.glsi.lan.
+bureau     IN  CNAME  srv.glsi.lan.
