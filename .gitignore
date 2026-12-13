@@ -1,0 +1,9 @@
+# Secrets : ne jamais versionner
+*.cred
+*.credentials
+*.secret
+.env
+secrets/
+*.key
+id_*
+!*.pub
