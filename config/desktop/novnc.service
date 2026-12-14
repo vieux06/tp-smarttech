@@ -1,0 +1,13 @@
+[Unit]
+Description=noVNC (proxy websockify)
+After=vncserver@5.service
+Requires=vncserver@5.service
+
+[Service]
+Type=simple
+User=vieux
+ExecStart=/opt/noVNC/utils/novnc_proxy --vnc localhost:5905
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

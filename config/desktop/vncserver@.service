@@ -1,0 +1,16 @@
+[Unit]
+Description=TigerVNC server sur l'affichage :%i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=vieux
+Group=vieux
+WorkingDirectory=/home/vieux
+ExecStartPre=-/usr/bin/vncserver -kill :%i
+ExecStart=/usr/bin/vncserver -localhost no :%i
+ExecStop=/usr/bin/vncserver -kill :%i
+
+[Install]
+WantedBy=multi-user.target
