@@ -1,0 +1,31 @@
+# Matrice des droits SMARTTECH (domaine glsi.lan)
+# Ajouter un utilisateur : ajouter un bloc dans "utilisateurs".
+# Aucun mot de passe ici : ils sont geres hors depot par le script.
+
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  bouki:
+    groupes: [glsi]
+  toto:
+    groupes: [glsi]
+  dg:
+    groupes: [glsi, direction]
+
+partages:
+  projets:
+    chemin: /srv/samba/projets
+    ecriture: [glsi]
+    lecture: []
+    chiffrement: false
+  direction:
+    chemin: /srv/samba/direction
+    ecriture: [direction]
+    lecture: []
+    chiffrement: true
+  homes:
+    # partage personnel : chaque utilisateur accede uniquement a son dossier
+    perso: true
+    chiffrement: false
