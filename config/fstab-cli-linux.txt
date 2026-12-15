@@ -1,0 +1,1 @@
+//pc-win.glsi.lan/Direction /mnt/direction cifs credentials=/root/.smb-pc-win,vers=3.1.1,uid=vieux,gid=vieux,file_mode=0660,dir_mode=0770,_netdev,nofail 0 0
