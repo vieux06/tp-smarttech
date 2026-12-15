@@ -55,7 +55,11 @@ if (-not $membre) {
 # 5. Dossier et droits NTFS (heritage coupe, seul le groupe a acces en modification)
 New-Item -ItemType Directory -Path $Dossier -Force | Out-Null
 icacls $Dossier /inheritance:r | Out-Null
-icacls $Dossier /grant:r "BUILTIN\Administrators:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "${pc}\${Groupe}:(OI)(CI)M" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "icacls (heritage) a echoue" }
+# SID bien connus : valables quelle que soit la langue de Windows
+# *S-1-5-32-544 = Administrateurs, *S-1-5-18 = SYSTEM
+icacls $Dossier /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "${pc}\${Groupe}:(OI)(CI)M" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "icacls (droits) a echoue" }
 Write-Host "[ok]   droits NTFS : Administrateurs/SYSTEM=Controle total, $Groupe=Modification"
 
 # 6. Partage SMB (recree a chaque fois : meme resultat a chaque passage)
