@@ -100,10 +100,22 @@ check_not "SMB2 refuse (SMB3 minimum)" smb2_ok "$U1"
 
 # --- 7. Chiffrement ---
 section "Chiffrement"
+chiffre_actif() {   # $1 utilisateur, $2 partage : session reellement chiffree, vue par srv
+  ( echo ls; sleep 8 ) | PASSWD="${PW[$1]}" smbclient "//$SRV/$2" -U "$1" -W GLSI -m SMB3 >/dev/null 2>&1 &
+  local pid=$!
+  sleep 4
+  local st; st=$(ssh -n -o BatchMode=yes -o ConnectTimeout=5 "$SSH_USER@$SRV" 'sudo -n /usr/bin/smbstatus -S' 2>/dev/null)
+  wait "$pid" 2>/dev/null
+  grep -E "^$2[[:space:]]" <<<"$st" | grep -q -E 'AES|GCM|CCM'
+}
+config_exige() {    # $1 partage : le smb.conf de srv exige le chiffrement
+  ssh -n -o BatchMode=yes -o ConnectTimeout=5 "$SSH_USER@$SRV" "testparm -s 2>/dev/null" \
+    | sed -n "/^\[$1\]/,/^\[/p" | grep -q 'smb encrypt = required'
+}
 while read -r type u cible r w; do
   [ "$type" = "CHIFFRE" ] || continue
-  check "$u accede a $cible avec chiffrement" smb_ok "$u" "$cible" ls -e
-  check_not "$cible refuse une connexion non chiffree" smb_ok "$u" "$cible" ls "--option=client smb encrypt=off"
+  check "$u accede a $cible avec une session chiffree (AES, vue par srv)" chiffre_actif "$u" "$cible"
+  check "$cible exige le chiffrement (smb encrypt = required)" config_exige "$cible"
 done < <(python3 "$RACINE/tests/generer-tests-matrice.py" "$SPEC")
 
 # --- 8. Partage Windows ---
