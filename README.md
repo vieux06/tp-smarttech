@@ -52,3 +52,5 @@ Remise en état de PC-WIN en fin de TP : `.\restaurer-pc.ps1`
 - Aucun mot de passe dans le dépôt : les comptes Samba lisent
   `/etc/smarttech/secrets.txt` (hors dépôt, droits 600) ; Windows demande le mot de passe à l'exécution ;
   cli-linux utilise `/root/.smb-pc-win` (droits 600)
+
+Rapport du TP : [docs/Rapport_TP_Synthese_SMARTTECH.pdf](docs/Rapport_TP_Synthese_SMARTTECH_Vieux.pdf)
